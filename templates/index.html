@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DJ Track Manager</title>
+</head>
+
+<h2>Add a Track</h2>
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Track title" required><br><br>
+        <input type="text" name="artist" placeholder="Artist" required><br><br>
+        <input type="number" name="bpm" placeholder="BPM" required><br><br>
+        <select name="category">
+            <option value="opener">Opener</option>
+            <option value="peak">Peak</option>
+            <option value="outro">Outro</option>
+        </select><br><br>
+        <button type="submit">Add Track</button>
+    </form>
+
+<body>
+    <h1>🎧 DJ Track Manager</h1>
+
+    <h2>Openers</h2>
+    {% for track in openers %}
+        <p>{{ track.title }} - {{ track.artist }} | {{ track.bpm }} BPM</p>
+    {% endfor %}
+
+    <h2>Peak / High Energy</h2>
+    {% for track in peak %}
+        <p>{{ track.title }} - {{ track.artist }} | {{ track.bpm }} BPM</p>
+    {% endfor %}
+
+    <h2>Outro</h2>
+    {% for track in outro %}
+        <p>{{ track.title }} - {{ track.artist }} | {{ track.bpm }} BPM</p>
+    {% endfor %}
+
+</body>
+</html>
